@@ -1,0 +1,24 @@
+[project]
+name = "data-quality-cli"
+version = "0.1.0"
+description = "A command-line tool for detecting data quality issues in CSV datasets."
+readme = "README.md"
+authors = [
+    { name = "Thu Nguyen", email = "nguye8t4@mail.uc.edu" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1.2",
+]
+
+[project.scripts]
+data-quality-cli = "data_quality_cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
