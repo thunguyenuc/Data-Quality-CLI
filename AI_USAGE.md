@@ -157,3 +157,39 @@ All 26 tests passed. I also verified test collection and manually executed the a
 Although the tests cover the major application features, they do not guarantee complete code coverage. Encoding errors, permission errors, and additional malformed CSV scenarios could be tested in the future. The CLI integration tests invoke the Python entry function rather than the installed executable directly.
 
 In future projects, I would develop automated tests alongside application features instead of waiting until the implementation was complete. I would also consider using a code coverage tool to identify untested execution paths.
+
+## Phase 6: Continuous Integration with GitHub Actions
+
+### How AI Was Used
+
+I used ChatGPT to help configure a GitHub Actions workflow that automatically executes the project's automated tests. AI provided the YAML configuration and explained workflow triggers, runner environments, repository permissions, dependency installation, and test execution.
+
+### Implementation and Design Decisions
+
+- Created `.github/workflows/tests.yml` to define the automated testing workflow.
+- Configured the workflow to run whenever changes are pushed to the main branch or a pull request targets the main branch.
+- Selected an Ubuntu runner to verify compatibility outside my local Windows development environment.
+- Used Python 3.12 to maintain consistency with the local development environment.
+- Used `uv sync --locked` to ensure reproducible dependency installation.
+- Restricted repository permissions to read-only access.
+- Configured `uv run pytest -v` to execute all automated tests with detailed output.
+
+### Issues Encountered and Resolutions
+
+I initially created the workflow directory without creating the YAML file. Git did not recognize the empty directory because Git tracks files rather than directories. After receiving clarification from AI, I created the `tests.yml` file and verified that Git recognized the new directory.
+
+### Verification
+
+Before publishing the workflow, I verified the following locally:
+
+- Python 3.12 was configured correctly.
+- Locked dependency installation completed successfully.
+- All 26 automated tests passed.
+- Pytest returned an exit code of zero.
+- The required dependency, configuration, and test files were tracked by Git.
+
+### Limitations and Future Improvements
+
+Local verification does not guarantee that the workflow will execute successfully on GitHub's Ubuntu runner. Remote workflow execution still needs to be verified after pushing the configuration.
+
+In future projects, I would configure continuous integration earlier in development so that automated tests could identify potential regressions after each implementation phase.
