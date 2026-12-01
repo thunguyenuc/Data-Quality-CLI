@@ -192,9 +192,80 @@ After committing and pushing the workflow to GitHub, I inspected the GitHub Acti
 
 All 26 tests passed in 1.81 seconds, and the entire job completed successfully in 9 seconds. This verified that the automated testing pipeline works in both my local Windows development environment and GitHub's Linux environment.
 
+After updating both GitHub Actions to versions that support Node.js 24, I committed and pushed the revised workflow. I verified that all 26 automated tests continued to pass, the deprecation warning was resolved, and the local Git working tree was clean.
+
 ### Limitations and Future Improvements
 
 The workflow currently tests the application using a single operating system and Python version. Future improvements could include testing across multiple operating systems and Python versions, measuring code coverage, and incorporating automated code quality checks.
 
 In future projects, I would configure continuous integration earlier in development so that automated tests could identify potential regressions after each implementation phase.
 Although the initial GitHub Actions workflow passed all 26 tests, GitHub displayed a Node.js 20 deprecation warning. The action versions originally recommended by AI used an outdated Node.js runtime. After reviewing the warning and consulting the official action documentation with AI assistance, I updated `actions/checkout` from v4 to v5 and `astral-sh/setup-uv` from v6 to v7 to address the runtime compatibility issue.
+
+## Phase 7: Project Documentation
+
+### How AI Was Used
+
+I used ChatGPT to review the existing project documentation and draft comprehensive versions of README.md and AGENTS.md. AI helped organize the documentation according to the assignment requirements and the application's implemented functionality.
+
+### Implementation and Design Decisions
+
+- Updated README.md to explain the completed application rather than its originally planned features.
+- Included installation instructions, command-line options, expected outputs, and three realistic usage examples.
+- Documented data quality calculations, error handling, project structure, automated testing, and application limitations.
+- Created AGENTS.md to provide forward-looking instructions for future AI coding agents.
+- Established coding conventions, testing expectations, protected functionality, and development constraints.
+- Preserved AI_USAGE.md as a retrospective record of AI assistance, mistakes, verification, and lessons learned.
+
+### Verification
+
+I reviewed the documentation in VS Code using the Markdown preview and inspected the changes using Git. The documentation was based on the existing application implementation and project configuration rather than introducing unsupported features.
+
+### Limitations and Future Improvements
+
+AI-generated documentation may become outdated when application functionality changes. Future development should include documentation updates whenever commands, dependencies, calculation rules, or expected outputs are modified.
+
+## Final Reflection
+
+### AI Tools Used
+
+ChatGPT was the primary AI tool used throughout this project. I used it for project planning, environment setup, code generation, troubleshooting, automated testing, continuous integration, and documentation.
+
+### What AI Did Well
+
+AI helped me divide the project into manageable development phases and provided explanations of unfamiliar programming concepts. It generated implementation suggestions, test cases, terminal commands, and expected outputs, which helped me develop and verify the application incrementally.
+
+AI was particularly useful when troubleshooting the uv workspace configuration, correcting the indentation error during CLI development, and configuring automated testing with GitHub Actions.
+
+### Where AI Made Mistakes
+
+AI did not initially recognize that Python was already available through uv in my existing development environment. It also initially expected the project to have an independent virtual environment without accounting for the parent uv workspace.
+
+Additionally, the original GitHub Actions configuration used action versions that relied on a deprecated Node.js runtime. Although the workflow passed, the versions needed to be updated after reviewing the warning.
+
+These experiences demonstrated that AI-generated recommendations are not always appropriate for the actual development environment and should be verified before being accepted.
+
+### How I Verified AI-Generated Work
+
+I verified AI-generated work by:
+
+- Reviewing generated code and understanding the purpose of individual functions.
+- Executing commands in Git Bash and comparing actual outputs with expected results.
+- Manually calculating expected data quality metrics using the synthetic sample dataset.
+- Testing valid inputs, invalid inputs, and edge cases.
+- Implementing and executing 26 automated pytest tests.
+- Reviewing Git status, differences, and commit history.
+- Inspecting GitHub Actions execution logs and resolving workflow warnings.
+
+I made project decisions, implemented the suggested changes, executed the verification commands, and reviewed the results throughout development.
+
+### What I Would Do Differently
+
+In future projects, I would provide AI with more information about my existing development environment before requesting setup instructions. I would also implement automated tests and continuous integration earlier rather than waiting until the main application was complete.
+
+I would verify recommended dependency and GitHub Actions versions against official documentation before implementing them. Additionally, I would update project documentation alongside functionality to reduce the amount of documentation work required at the end.
+
+### Key Takeaway
+
+This project demonstrated that AI can accelerate software development, but it does not replace developer judgment, testing, or accountability. AI-generated suggestions should be treated as proposed solutions that require review and verification rather than automatically accepted as correct.
+
+Through this project, I developed a better understanding of Python application development, dependency management, command-line interfaces, automated testing, continuous integration, version control, and responsible AI-assisted software development.
