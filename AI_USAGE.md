@@ -19,3 +19,15 @@ ChatGPT generated a synthetic CSV dataset containing intentional missing values 
 ## Reflection
 
 This document will be updated throughout development to record AI assistance, verification methods, limitations, and lessons learned.
+
+## Phase 2: Core Analysis Development
+
+I used ChatGPT to help implement and understand the core data quality analysis functions in `analyzer.py`, including CSV loading, dataset dimensions, missing-value analysis, duplicate detection, data type identification, and overall data completeness.
+
+ChatGPT suggested separating the analytical logic into individual functions to improve readability, maintainability, and testability.
+
+I manually verified each function using the sample dataset in the VS Code terminal. I compared the actual outputs against the expected results, including 10 rows, 5 columns, 4 missing values, 1 duplicate row, and 92% overall completeness.
+
+I also verified that the program correctly raises exceptions for nonexistent files and unsupported file formats. All manual checks produced the expected results.
+
+No implementation errors were encountered during these checks. However, additional edge cases and automated testing will be addressed in later development phases.
