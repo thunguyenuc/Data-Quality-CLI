@@ -75,3 +75,45 @@ No unexpected implementation errors were identified during this phase. However, 
 Another limitation is that the optional flags control which results are displayed rather than which calculations are performed. The application still calculates all data quality metrics internally.
 
 The next phase will focus on improving exception handling and implementing report export functionality. Automated testing will be implemented in a later phase.
+
+## Phase 4: Report Export and Error Handling
+
+### How AI Was Used
+
+I used ChatGPT to help implement exception handling, improve CSV input validation, refactor the report formatting function, and develop the text file export feature. AI also provided guidance on integrating the `--output` argument and designing manual verification tests.
+
+### Implementation and Design Decisions
+
+- Added error handling to display readable error messages instead of Python tracebacks.
+- Added validation for empty, header-only, and malformed CSV files.
+- Refactored the report formatting function to return a string that can be displayed or exported.
+- Restricted report exports to `.txt` files.
+- Implemented overwrite protection to prevent accidental replacement of existing files.
+- Ensured that optional analysis flags also apply to exported reports.
+
+### Issues Encountered and Resolutions
+
+During the initial file-saving test, a `FileExistsError` occurred because the destination file already existed. This was expected behavior and confirmed that overwrite protection was working.
+
+An `IndentationError` also occurred while integrating the `--output` argument. ChatGPT helped identify the issue and provided a corrected `main()` function. I verified the correction using Python's `py_compile` module before repeating the CLI tests.
+
+### Verification
+
+I manually tested the following functionality:
+
+- Valid, missing, empty, header-only, and malformed CSV files.
+- Unsupported input and output file extensions.
+- Successful creation of complete and filtered text reports.
+- Prevention of overwriting existing reports.
+- Nonexistent output directories.
+- Missing command-line arguments.
+- Consistency between exported reports and terminal output.
+- Appropriate exit codes for successful and unsuccessful operations.
+
+All planned manual verification tests passed.
+
+### Limitations and Future Improvements
+
+The application currently supports only text file exports and does not automatically create missing destination directories. Encoding and permission error handling have not been independently verified. Malformed CSV detection also depends on pandas' parsing behavior.
+
+In future development, I would check Python syntax immediately after modifying larger code sections and implement automated tests earlier to identify errors more efficiently.

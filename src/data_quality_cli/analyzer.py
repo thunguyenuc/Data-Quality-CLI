@@ -3,6 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 
+
 def load_csv(file_path: str | Path) -> pd.DataFrame:
     """Load a CSV file into a Pandas DataFrame."""
     path = Path(file_path)
@@ -13,7 +14,22 @@ def load_csv(file_path: str | Path) -> pd.DataFrame:
     if path.suffix.lower() != ".csv":
         raise ValueError("Only CSV files are supported.")
 
-    return pd.read_csv(path)
+    try:
+        df = pd.read_csv(path)
+
+    except pd.errors.EmptyDataError as error:
+        raise ValueError("The CSV file is empty.") from error
+
+    except pd.errors.ParserError as error:
+        raise ValueError("The CSV file contains malformed data.") from error
+
+    except UnicodeDecodeError as error:
+        raise ValueError("Unable to decode the CSV file.") from error
+
+    if df.empty:
+        raise ValueError("The CSV file contains no data rows.")
+
+    return df
 
 def get_dataset_info(df: pd.DataFrame) -> dict:
     """Return the dimensions of the dataset."""

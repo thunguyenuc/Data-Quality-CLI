@@ -1,15 +1,16 @@
 
 import argparse
+import sys
 
+from pathlib import Path
 from .analyzer import load_csv, analyze_dataset
 
-
-def print_report(
+def format_report(
     report: dict,
     file_path: str,
     args: argparse.Namespace
-) -> None:
-    """Display a formatted data quality report."""
+) -> str:
+    """Generate a formatted data quality report."""
 
     show_all = not any([
         args.missing,
@@ -18,30 +19,34 @@ def print_report(
         args.completeness,
     ])
 
-    print("=" * 50)
-    print("DATA QUALITY REPORT")
-    print("=" * 50)
-    print(f"File: {file_path}")
+    lines = []
+
+    lines.append("=" * 50)
+    lines.append("DATA QUALITY REPORT")
+    lines.append("=" * 50)
+    lines.append(f"File: {file_path}")
 
     # Dataset overview
     info = report["dataset_info"]
 
-    print("\nDATASET OVERVIEW")
-    print("-" * 50)
-    print(f"Rows: {info['rows']}")
-    print(f"Columns: {info['columns']}")
-    print(f"Total cells: {info['total_cells']}")
+    lines.append("\nDATASET OVERVIEW")
+    lines.append("-" * 50)
+    lines.append(f"Rows: {info['rows']}")
+    lines.append(f"Columns: {info['columns']}")
+    lines.append(f"Total cells: {info['total_cells']}")
 
     # Missing values
     if show_all or args.missing:
         missing = report["missing_values"]
 
-        print("\nMISSING VALUES")
-        print("-" * 50)
-        print(f"Total missing values: {missing['missing_count'].sum()}")
+        lines.append("\nMISSING VALUES")
+        lines.append("-" * 50)
+        lines.append(
+            f"Total missing values: {missing['missing_count'].sum()}"
+        )
 
         for column, row in missing.iterrows():
-            print(
+            lines.append(
                 f"{column}: {int(row['missing_count'])} "
                 f"({row['missing_percentage']:.2f}%)"
             )
@@ -50,29 +55,45 @@ def print_report(
     if show_all or args.duplicates:
         duplicates = report["duplicates"]
 
-        print("\nDUPLICATE ROWS")
-        print("-" * 50)
-        print(f"Duplicate count: {duplicates['duplicate_count']}")
-        print(
+        lines.append("\nDUPLICATE ROWS")
+        lines.append("-" * 50)
+        lines.append(
+            f"Duplicate count: {duplicates['duplicate_count']}"
+        )
+        lines.append(
             f"Duplicate percentage: "
             f"{duplicates['duplicate_percentage']:.2f}%"
         )
 
     # Column data types
     if show_all or args.types:
-        print("\nCOLUMN DATA TYPES")
-        print("-" * 50)
+        lines.append("\nCOLUMN DATA TYPES")
+        lines.append("-" * 50)
 
         for column, dtype in report["column_types"].items():
-            print(f"{column}: {dtype}")
+            lines.append(f"{column}: {dtype}")
 
     # Overall completeness
     if show_all or args.completeness:
-        print("\nOVERALL COMPLETENESS")
-        print("-" * 50)
-        print(f"Completeness: {report['completeness']:.2f}%")
+        lines.append("\nOVERALL COMPLETENESS")
+        lines.append("-" * 50)
+        lines.append(
+            f"Completeness: {report['completeness']:.2f}%"
+        )
 
-    print("=" * 50)
+    lines.append("=" * 50)
+
+    return "\n".join(lines)
+
+def save_report(report_text: str, output_path: str) -> None:
+    """Save a formatted report to a text file."""
+    path = Path(output_path)
+
+    if path.suffix.lower() != ".txt":
+        raise ValueError("Output file must have a .txt extension.")
+
+    with path.open("x", encoding="utf-8") as file:
+        file.write(report_text + "\n")
 
 
 def main() -> None:
@@ -110,9 +131,26 @@ def main() -> None:
         help="Display overall data completeness."
     )
 
+    parser.add_argument(
+        "--output",
+        type=str,
+        help="Save the report to a .txt file."
+    )
+
     args = parser.parse_args()
 
-    df = load_csv(args.file_path)
-    report = analyze_dataset(df)
+    try:
+        df = load_csv(args.file_path)
+        report = analyze_dataset(df)
 
-    print_report(report, args.file_path, args)
+        formatted_report = format_report(report, args.file_path, args)
+
+        if args.output is not None:
+            save_report(formatted_report, args.output)
+            print(f"Report successfully saved to: {args.output}")
+        else:
+            print(formatted_report)
+
+    except (OSError, ValueError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        sys.exit(1)
