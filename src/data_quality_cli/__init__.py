@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from data-quality-cli!")
+from .main import main

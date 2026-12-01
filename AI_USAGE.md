@@ -31,3 +31,47 @@ I manually verified each function using the sample dataset in the VS Code termin
 I also verified that the program correctly raises exceptions for nonexistent files and unsupported file formats. All manual checks produced the expected results.
 
 No implementation errors were encountered during these checks. However, additional edge cases and automated testing will be addressed in later development phases.
+
+## Phase 3: Command-Line Interface Development
+
+### How AI Was Used
+
+I used ChatGPT to guide the development of the command-line interface, including:
+
+- Connecting the existing command-line entry point to `main.py`.
+- Implementing command-line argument parsing using Python's built-in `argparse` module.
+- Integrating the core analysis functions developed in Phase 2.
+- Creating a formatted and readable data quality report.
+- Implementing optional flags for missing values, duplicate rows, column data types, and completeness.
+- Providing verification commands and expected outputs.
+
+### Design Decisions
+
+The command-line logic was placed in `main.py` to separate user interaction and report presentation from the analytical logic in `analyzer.py`. The CSV file path was implemented as a required positional argument.
+
+The application displays the full report by default but allows users to select specific analysis categories through optional flags. The dataset overview remains visible regardless of the selected flags. Python's built-in formatting and argument-parsing capabilities were used to avoid unnecessary dependencies.
+
+### Verification and Testing
+
+I manually executed the suggested commands in Git Bash and compared the actual outputs against the expected results.
+
+The verification covered:
+
+- Command-line entry point functionality.
+- Required positional arguments and the help menu.
+- Integration with the existing analysis functions.
+- Report formatting and percentage accuracy.
+- Individual and combined optional flags.
+- Default full-report behavior.
+- Invalid arguments, nonexistent files, and unsupported file formats.
+- File paths containing spaces.
+
+All manual verification tests produced the expected results. The sample dataset consistently reported 10 rows, 5 columns, 4 missing values, 1 duplicate row, and 92% completeness.
+
+### AI Limitations and Remaining Improvements
+
+No unexpected implementation errors were identified during this phase. However, nonexistent files and unsupported file formats currently produce Python tracebacks rather than user-friendly error messages.
+
+Another limitation is that the optional flags control which results are displayed rather than which calculations are performed. The application still calculates all data quality metrics internally.
+
+The next phase will focus on improving exception handling and implementing report export functionality. Automated testing will be implemented in a later phase.
