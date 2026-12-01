@@ -117,3 +117,43 @@ All planned manual verification tests passed.
 The application currently supports only text file exports and does not automatically create missing destination directories. Encoding and permission error handling have not been independently verified. Malformed CSV detection also depends on pandas' parsing behavior.
 
 In future development, I would check Python syntax immediately after modifying larger code sections and implement automated tests earlier to identify errors more efficiently.
+
+## Phase 5: Automated Testing with Pytest
+
+### How AI Was Used
+
+I used ChatGPT to help design and implement automated tests for the data quality analysis functions, CSV validation, report formatting, report export, and command-line interface. AI also explained testing techniques such as the Arrange–Act–Assert pattern, temporary file fixtures, exception testing, and subprocess execution.
+
+### Implementation and Design Decisions
+
+- Separated analyzer tests and CLI tests into `test_analyzer.py` and `test_cli.py`.
+- Used synthetic DataFrames with known expected results to verify calculation accuracy.
+- Used pytest's `tmp_path` fixture to isolate temporary input and output files.
+- Used `pytest.raises()` to verify exception types and error messages.
+- Used `subprocess.run()` to verify CLI output, error messages, and exit codes.
+- Implemented 26 automated tests, exceeding the assignment's minimum requirement of five tests.
+
+### Issues Encountered and Resolutions
+
+No test failures or implementation errors were encountered during this phase. I implemented and executed tests incrementally to identify potential problems before moving on to additional functionality. No changes to the existing application logic were necessary.
+
+### Verification
+
+I ran pytest after each group of tests was implemented. The final test suite consisted of:
+
+- 2 dataset information tests.
+- 3 missing-value analysis tests.
+- 3 duplicate-row analysis tests.
+- 4 data type and completeness tests.
+- 6 CSV loading and validation tests.
+- 2 report formatting tests.
+- 3 report-saving tests.
+- 3 CLI integration tests.
+
+All 26 tests passed. I also verified test collection and manually executed the application using the sample dataset to confirm that the original functionality remained unchanged.
+
+### Limitations and Future Improvements
+
+Although the tests cover the major application features, they do not guarantee complete code coverage. Encoding errors, permission errors, and additional malformed CSV scenarios could be tested in the future. The CLI integration tests invoke the Python entry function rather than the installed executable directly.
+
+In future projects, I would develop automated tests alongside application features instead of waiting until the implementation was complete. I would also consider using a code coverage tool to identify untested execution paths.
