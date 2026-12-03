@@ -6,9 +6,9 @@ I used ChatGPT to evaluate my project ideas' complexity, and plan the structure 
 
 ## Environment Setup and Troubleshooting
 
-Myy existing VS Code environment showed that Python was already installed through uv. I decided to continue using uv for consistency with my coursework.
+My existing VS Code environment showed that Python was already installed through uv. I decided to continue using uv for consistency with my coursework.
 
-During project initialization, the final project became part of the parent folder's uv workspace, and we identified that the environment was being shared, so ChatGPT helped me  resolved the issue by excluding the final project from the parent uv workspace. I verified the solution by checking the location of the virtual environment, lock file, and Python executable.
+During project initialization, the final project became part of the parent folder's uv workspace, and we identified that the environment was being shared, so ChatGPT helped me  resolve the issue by excluding the final project from the parent uv workspace. I verified the solution by checking the location of the virtual environment, lock file, and Python executable.
 
 ## Sample Dataset
 
