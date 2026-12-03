@@ -115,6 +115,7 @@ Do not remove or weaken existing tests merely to make an implementation pass.
 - Keep analytical logic separate from command-line interaction and report presentation.
 - Use pandas operations for data analysis where appropriate.
 - Avoid unnecessary global variables and duplicated logic.
+- Write concise, imperative commit messages that summarize the change, such as `Add CSV validation tests`.
 
 ## Data Quality Calculation Rules
 
